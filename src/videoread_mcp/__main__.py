@@ -10,7 +10,7 @@ def main() -> None:
         sys.exit(cli.main(sys.argv[1:]))
     from videoread_mcp import server
 
-    server.main()
+    server.main(sys.argv[2:] if len(sys.argv) > 1 and sys.argv[1] == "server" else sys.argv[1:])
 
 
 if __name__ == "__main__":

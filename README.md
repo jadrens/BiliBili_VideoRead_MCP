@@ -36,9 +36,9 @@
 ### 1. 安装
 
 ```bash
-pip install -e '.[server]'
+pip install -e .
 # 或者用 uv：
-uv pip install -e '.[server]'
+uv pip install -e .
 ```
 
 ### 2. 扫码登录（一次性，10 秒搞定）
@@ -175,8 +175,10 @@ MIT
 
 ## Embedding fork
 
-This fork separates the reusable API from the optional MCP 1 server. Library installation does not
-install or constrain MCP; the original standalone server is available with `pip install '.[server]'`.
+This fork uses the official Python MCP SDK 2 (`MCPServer`) throughout, with `mcp>=2.3,<3` and Python 3.11+.
+The embedded API and standalone stdio/Streamable HTTP server share one compatible dependency graph.
+The original three MCP tool names remain available; validation and failures use native MCP 2 behavior.
+
 `videoread_mcp.api` reuses the upstream metadata, comment and danmaku parsers with explicit credentials,
 bounded responses, validated official URLs and paginated outputs. `videoread_mcp.frame` provides
 FFmpeg timestamp frames through a bounded local CDN range relay. It never sends account cookies to
@@ -184,3 +186,14 @@ subtitle or video CDNs and never exposes signed stream URLs in results.
 
 Used by [main-wrapper](https://git.koi.ci/JadrenDev/main-wrapper). Original upstream:
 [Yotsuki2213/BiliBili_VideoRead_MCP](https://github.com/Yotsuki2213/BiliBili_VideoRead_MCP), MIT.
+
+### MCP 2 standalone transports
+
+```sh
+uv run videoread-mcp                         # stdio; JSON-RPC only on stdout
+uv run python -m videoread_mcp server        # equivalent stdio entry point
+uv run videoread-mcp --transport http --port 8000  # http://127.0.0.1:8000/mcp
+```
+
+HTTP binds to loopback by default. Main-wrapper deployments continue using their existing shared
+OAuth-protected endpoint. SDK 2 does not change date-based MCP wire-protocol version negotiation.

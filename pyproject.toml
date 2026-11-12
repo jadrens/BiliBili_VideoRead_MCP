@@ -1,9 +1,9 @@
 [project]
 name = "bilibili-videoread-mcp"
-version = "0.2.1"
+version = "0.3.0"
 description = "BiliBili_VideoRead_MCP — Bilibili 视频字幕/弹幕/评论提取 MCP Server，扫码登录，输出结构化 Markdown"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{ name = "VideoRead" }]
 keywords = ["bilibili", "mcp", "subtitle", "danmaku", "comment", "markdown"]
 license = { text = "MIT" }
@@ -12,19 +12,16 @@ classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
 ]
 dependencies = [
+    "mcp[cli]>=2.3,<3",
     "httpx>=0.27.0",
     "curl-cffi>=0.16.3",
     "imageio-ffmpeg>=0.6,<1",
     "segno>=1.6.0",
 ]
-
-[project.optional-dependencies]
-server = ["mcp>=1.1.0,<2.0.0"]
 
 [project.urls]
 Repository = "https://github.com/jadrens/BiliBili_VideoRead_MCP"
@@ -52,6 +49,7 @@ dev-dependencies = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 markers = [
     "integration: 需要真实网络/登录态的集成测试（默认跳过）",
 ]
