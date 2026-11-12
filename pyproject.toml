@@ -1,6 +1,6 @@
 [project]
 name = "bilibili-videoread-mcp"
-version = "0.2.0"
+version = "0.2.1"
 description = "BiliBili_VideoRead_MCP — Bilibili 视频字幕/弹幕/评论提取 MCP Server，扫码登录，输出结构化 Markdown"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -17,13 +17,17 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
 ]
 dependencies = [
-    "mcp>=1.1.0,<2.0.0",
     "httpx>=0.27.0",
+    "curl-cffi>=0.16.3",
+    "imageio-ffmpeg>=0.6,<1",
     "segno>=1.6.0",
 ]
 
+[project.optional-dependencies]
+server = ["mcp>=1.1.0,<2.0.0"]
+
 [project.urls]
-Repository = "https://github.com/Yotsuki2213/BiliBili_VideoRead_MCP"
+Repository = "https://github.com/jadrens/BiliBili_VideoRead_MCP"
 
 [project.scripts]
 videoread = "videoread_mcp.cli:main"

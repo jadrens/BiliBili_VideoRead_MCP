@@ -30,6 +30,8 @@ def _read_varint(buf: bytes, pos: int) -> tuple[int, int]:
     result = 0
     shift = 0
     while True:
+        if pos >= len(buf) or shift >= 64:
+            raise ValueError("Truncated or oversized protobuf varint")
         b = buf[pos]
         pos += 1
         result |= (b & 0x7F) << shift
@@ -46,17 +48,25 @@ def _parse_fields(data: bytes) -> dict[int, list[Any]]:
     while pos < len(data):
         key, pos = _read_varint(data, pos)
         fnum, wtype = key >> 3, key & 7
+        if fnum == 0:
+            raise ValueError("Invalid protobuf field number")
         if wtype == 0:  # varint
             val, pos = _read_varint(data, pos)
             fields.setdefault(fnum, []).append(val)
         elif wtype == 1:  # fixed64
+            if pos + 8 > len(data):
+                raise ValueError("Truncated protobuf fixed64")
             fields.setdefault(fnum, []).append(data[pos : pos + 8])
             pos += 8
         elif wtype == 2:  # length-delimited
             ln, pos = _read_varint(data, pos)
+            if pos + ln > len(data):
+                raise ValueError("Truncated protobuf bytes")
             fields.setdefault(fnum, []).append(data[pos : pos + ln])
             pos += ln
         elif wtype == 5:  # fixed32
+            if pos + 4 > len(data):
+                raise ValueError("Truncated protobuf fixed32")
             fields.setdefault(fnum, []).append(data[pos : pos + 4])
             pos += 4
         else:

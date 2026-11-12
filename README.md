@@ -36,9 +36,9 @@
 ### 1. 安装
 
 ```bash
-pip install -e .
+pip install -e '.[server]'
 # 或者用 uv：
-uv pip install -e .
+uv pip install -e '.[server]'
 ```
 
 ### 2. 扫码登录（一次性，10 秒搞定）
@@ -172,3 +172,15 @@ BiliBili_VideoRead_MCP/
 ## 📄 License
 
 MIT
+
+## Embedding fork
+
+This fork separates the reusable API from the optional MCP 1 server. Library installation does not
+install or constrain MCP; the original standalone server is available with `pip install '.[server]'`.
+`videoread_mcp.api` reuses the upstream metadata, comment and danmaku parsers with explicit credentials,
+bounded responses, validated official URLs and paginated outputs. `videoread_mcp.frame` provides
+FFmpeg timestamp frames through a bounded local CDN range relay. It never sends account cookies to
+subtitle or video CDNs and never exposes signed stream URLs in results.
+
+Used by [main-wrapper](https://git.koi.ci/JadrenDev/main-wrapper). Original upstream:
+[Yotsuki2213/BiliBili_VideoRead_MCP](https://github.com/Yotsuki2213/BiliBili_VideoRead_MCP), MIT.
