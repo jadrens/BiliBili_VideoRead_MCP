@@ -197,3 +197,14 @@ uv run videoread-mcp --transport http --port 8000  # http://127.0.0.1:8000/mcp
 
 HTTP binds to loopback by default. Main-wrapper deployments continue using their existing shared
 OAuth-protected endpoint. SDK 2 does not change date-based MCP wire-protocol version negotiation.
+
+## Fork 日志
+
+- **上游仓库**：[Yotsuki2213/BiliBili_VideoRead_MCP](https://github.com/Yotsuki2213/BiliBili_VideoRead_MCP)（`master`）
+- **最近同步**：2026-12-09（已包含上游 `master` @ `94d184d` 全部提交）
+
+### 变更记录
+
+- **2026-11-12**（`278ab1a`）：将独立 VideoRead 服务迁移至原生 MCP SDK 2（支持 stdio 与 loopback HTTP 传输）。
+- **2026-11-12**（`4c70d56`）：暴露受限的嵌入式 VideoRead API 与时间戳帧提取能力，供 `main-wrapper` 集成。
+- **2026-11-03**（`fix/fetch-view-cookie` 分支，`9a06da4`）：在 `fetch_view` 中携带登录 Cookie，避免受限 IP 触发 412 错误。
