@@ -200,11 +200,8 @@ OAuth-protected endpoint. SDK 2 does not change date-based MCP wire-protocol ver
 
 ## Fork 日志
 
-- **上游仓库**：[Yotsuki2213/BiliBili_VideoRead_MCP](https://github.com/Yotsuki2213/BiliBili_VideoRead_MCP)（`master`）
-- **最近同步**：2026-12-09（已包含上游 `master` @ `94d184d` 全部提交）
+基于 [Yotsuki2213/BiliBili_VideoRead_MCP](https://github.com/Yotsuki2213/BiliBili_VideoRead_MCP)，相比上游新增内容：
 
-### 变更记录
-
-- **2026-11-12**（`278ab1a`）：将独立 VideoRead 服务迁移至原生 MCP SDK 2（支持 stdio 与 loopback HTTP 传输）。
-- **2026-11-12**（`4c70d56`）：暴露受限的嵌入式 VideoRead API 与时间戳帧提取能力，供 `main-wrapper` 集成。
-- **2026-11-03**（`fix/fetch-view-cookie` 分支，`9a06da4`）：在 `fetch_view` 中携带登录 Cookie，避免受限 IP 触发 412 错误。
+- **原生 MCP SDK 2**：独立 VideoRead 服务迁移至原生 MCP SDK 2，支持 stdio 与 loopback HTTP（`--transport http`）两种传输方式。
+- **嵌入式 API 与时间戳抽帧**：暴露受限的 VideoRead 嵌入式 API 与按时间戳抽帧能力，供 `main-wrapper` 集成（不暴露签名流直链）。
+- **`fix/fetch-view-cookie` 分支**：`fetch_view` 请求携带登录 Cookie，避免受限 IP 触发 412 错误。
